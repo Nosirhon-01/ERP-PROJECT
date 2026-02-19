@@ -10,6 +10,10 @@ import { SearchModule } from './modules/search/search.module';
 import { GroupsModule } from './modules/groups/groups.module';
 import { PrismaModule } from '../prisma/prisma.module';
 import { AppController } from './app.controller';
+import { LessonsModule } from './modules/lessons/lessons.module';
+import { AttendanceModule } from './modules/attendance/attendance.module';
+import { HomeworkModule } from './modules/homework/homework.module';
+import { HomeworkAnswerStudentModule } from './modules/homework-answer-student/homework-answer-student.module';
 
 @Module({
   imports: [
@@ -25,6 +29,10 @@ import { AppController } from './app.controller';
     CoursesModule,
     SearchModule,
     GroupsModule,
+    LessonsModule,
+    AttendanceModule,
+    HomeworkModule,
+    HomeworkAnswerStudentModule,
   ],
   controllers: [AppController],
 })

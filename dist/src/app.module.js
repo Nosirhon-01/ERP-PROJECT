@@ -19,6 +19,10 @@ const search_module_1 = require("./modules/search/search.module");
 const groups_module_1 = require("./modules/groups/groups.module");
 const prisma_module_1 = require("../prisma/prisma.module");
 const app_controller_1 = require("./app.controller");
+const lessons_module_1 = require("./modules/lessons/lessons.module");
+const attendance_module_1 = require("./modules/attendance/attendance.module");
+const homework_module_1 = require("./modules/homework/homework.module");
+const homework_answer_student_module_1 = require("./modules/homework-answer-student/homework-answer-student.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -37,6 +41,10 @@ exports.AppModule = AppModule = __decorate([
             courses_module_1.CoursesModule,
             search_module_1.SearchModule,
             groups_module_1.GroupsModule,
+            lessons_module_1.LessonsModule,
+            attendance_module_1.AttendanceModule,
+            homework_module_1.HomeworkModule,
+            homework_answer_student_module_1.HomeworkAnswerStudentModule,
         ],
         controllers: [app_controller_1.AppController],
     })

@@ -1,0 +1,314 @@
+import { PrismaService } from '../../../prisma/prisma.service';
+import { CreateHomeworkDto } from './dto/create.homework.dto';
+import { UpdateHomeworkDto } from './dto/update.homework.dto';
+export declare class HomeworkService {
+    private prisma;
+    constructor(prisma: PrismaService);
+    create(createHomeworkDto: CreateHomeworkDto): Promise<{
+        lesson: {
+            id: number;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+            description: string | null;
+            teacher_id: number | null;
+            group_id: number;
+            user_id: number | null;
+            topic: string;
+        };
+        users: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            role: import(".prisma/client").$Enums.Role;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        groups: {
+            id: number;
+            status: import(".prisma/client").$Enums.GroupStatus;
+            created_at: Date;
+            update_at: Date;
+            name: string;
+            description: string | null;
+            course_id: number;
+            teacher_id: number;
+            room_id: number;
+            start_date: Date;
+            week_day: import("@prisma/client/runtime/library").JsonValue;
+            start_time: string;
+            max_student: number;
+        };
+        teachers: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        homeworkAnswerStudents: {
+            id: number;
+            created_at: Date;
+            update_at: Date;
+            title: string;
+            file: string | null;
+            student_id: number;
+            homework_id: number;
+        }[];
+    } & {
+        id: number;
+        created_at: Date;
+        update_at: Date;
+        title: string;
+        file: string | null;
+        teacher_id: number | null;
+        group_id: number;
+        user_id: number | null;
+        lesson_id: number;
+    }>;
+    findAll(): Promise<({
+        lesson: {
+            id: number;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+            description: string | null;
+            teacher_id: number | null;
+            group_id: number;
+            user_id: number | null;
+            topic: string;
+        };
+        users: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            role: import(".prisma/client").$Enums.Role;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        groups: {
+            id: number;
+            status: import(".prisma/client").$Enums.GroupStatus;
+            created_at: Date;
+            update_at: Date;
+            name: string;
+            description: string | null;
+            course_id: number;
+            teacher_id: number;
+            room_id: number;
+            start_date: Date;
+            week_day: import("@prisma/client/runtime/library").JsonValue;
+            start_time: string;
+            max_student: number;
+        };
+        teachers: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        homeworkAnswerStudents: {
+            id: number;
+            created_at: Date;
+            update_at: Date;
+            title: string;
+            file: string | null;
+            student_id: number;
+            homework_id: number;
+        }[];
+    } & {
+        id: number;
+        created_at: Date;
+        update_at: Date;
+        title: string;
+        file: string | null;
+        teacher_id: number | null;
+        group_id: number;
+        user_id: number | null;
+        lesson_id: number;
+    })[]>;
+    findOne(id: number): Promise<({
+        lesson: {
+            id: number;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+            description: string | null;
+            teacher_id: number | null;
+            group_id: number;
+            user_id: number | null;
+            topic: string;
+        };
+        users: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            role: import(".prisma/client").$Enums.Role;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        groups: {
+            id: number;
+            status: import(".prisma/client").$Enums.GroupStatus;
+            created_at: Date;
+            update_at: Date;
+            name: string;
+            description: string | null;
+            course_id: number;
+            teacher_id: number;
+            room_id: number;
+            start_date: Date;
+            week_day: import("@prisma/client/runtime/library").JsonValue;
+            start_time: string;
+            max_student: number;
+        };
+        teachers: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        homeworkAnswerStudents: {
+            id: number;
+            created_at: Date;
+            update_at: Date;
+            title: string;
+            file: string | null;
+            student_id: number;
+            homework_id: number;
+        }[];
+    } & {
+        id: number;
+        created_at: Date;
+        update_at: Date;
+        title: string;
+        file: string | null;
+        teacher_id: number | null;
+        group_id: number;
+        user_id: number | null;
+        lesson_id: number;
+    }) | null>;
+    update(id: number, updateHomeworkDto: UpdateHomeworkDto): Promise<{
+        lesson: {
+            id: number;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+            description: string | null;
+            teacher_id: number | null;
+            group_id: number;
+            user_id: number | null;
+            topic: string;
+        };
+        users: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            role: import(".prisma/client").$Enums.Role;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        groups: {
+            id: number;
+            status: import(".prisma/client").$Enums.GroupStatus;
+            created_at: Date;
+            update_at: Date;
+            name: string;
+            description: string | null;
+            course_id: number;
+            teacher_id: number;
+            room_id: number;
+            start_date: Date;
+            week_day: import("@prisma/client/runtime/library").JsonValue;
+            start_time: string;
+            max_student: number;
+        };
+        teachers: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            password: string;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.Status;
+            created_at: Date;
+            update_at: Date;
+        } | null;
+        homeworkAnswerStudents: {
+            id: number;
+            created_at: Date;
+            update_at: Date;
+            title: string;
+            file: string | null;
+            student_id: number;
+            homework_id: number;
+        }[];
+    } & {
+        id: number;
+        created_at: Date;
+        update_at: Date;
+        title: string;
+        file: string | null;
+        teacher_id: number | null;
+        group_id: number;
+        user_id: number | null;
+        lesson_id: number;
+    }>;
+    remove(id: number): Promise<{
+        id: number;
+        created_at: Date;
+        update_at: Date;
+        title: string;
+        file: string | null;
+        teacher_id: number | null;
+        group_id: number;
+        user_id: number | null;
+        lesson_id: number;
+    }>;
+}

@@ -64,6 +64,10 @@ model User {
   status     Status   @default(active)
   created_at DateTime @default(now())
   update_at  DateTime @default(now())
+
+  lessons     Lesson[]
+  attendances Attendance[]
+  homeworks   Homework[]
 }
 
 model Student {
@@ -79,7 +83,10 @@ model Student {
   status        StudentStatus  @default(active)
   created_at    DateTime       @default(now())
   update_at     DateTime       @default(now())
-  studentGroups StudentGroup[]
+
+  studentGroups      StudentGroup[]
+  attendances        Attendance[]
+  homeworkAnswers    HomeworkAnswerStudent[]
 }
 
 model Teacher {
@@ -94,7 +101,11 @@ model Teacher {
   status     Status   @default(active)
   created_at DateTime @default(now())
   update_at  DateTime @default(now())
-  groups     Group[]
+
+  groups      Group[]
+  lessons     Lesson[]
+  attendances Attendance[]
+  homeworks   Homework[]
 }
 
 model Course {
@@ -139,6 +150,8 @@ model Group {
   teachers      Teacher        @relation(fields: [teacher_id], references: [id])
   rooms         Room           @relation(fields: [room_id], references: [id])
   studentGroups StudentGroup[]
+  lessons       Lesson[]
+  homeworks     Homework[]
 }
 
 model StudentGroup {
@@ -151,4 +164,81 @@ model StudentGroup {
 
   students Student @relation(fields: [student_id], references: [id])
   groups   Group   @relation(fields: [group_id], references: [id])
+}
+
+model Lesson {
+  id          Int         @id @default(autoincrement())
+  group_id    Int
+  teacher_id  Int?
+  user_id     Int?
+  topic       String
+  description String?
+  status      Status      @default(active)
+  created_at  DateTime    @default(now())
+  update_at   DateTime    @updatedAt
+
+  group       Group         @relation(fields: [group_id], references: [id])
+  teachers    Teacher?      @relation(fields: [teacher_id], references: [id])
+  users       User?         @relation(fields: [user_id], references: [id])
+  attendances Attendance[]
+  homework    Homework[]
+}
+
+model Attendance {
+  id         Int      @id @default(autoincrement())
+  teacher_id Int?
+  user_id    Int?
+  lesson_id  Int
+  student_id Int
+  isPresent  Boolean
+  created_at DateTime @default(now())
+  update_at  DateTime @updatedAt
+
+  lesson   Lesson  @relation(fields: [lesson_id], references: [id])
+  teachers Teacher? @relation(fields: [teacher_id], references: [id])
+  users    User?   @relation(fields: [user_id], references: [id])
+  students Student @relation(fields: [student_id], references: [id])
+}
+
+model Homework {
+  id              Int    @id @default(autoincrement())
+  teacher_id      Int?
+  user_id         Int?
+  lesson_id       Int
+  group_id        Int
+  title           String
+  file            String?
+  created_at      DateTime @default(now())
+  update_at       DateTime @updatedAt
+
+  lesson              Lesson                 @relation(fields: [lesson_id], references: [id])
+  teachers            Teacher?               @relation(fields: [teacher_id], references: [id])
+  users               User?                  @relation(fields: [user_id], references: [id])
+  groups              Group                  @relation(fields: [group_id], references: [id])
+  homeworkAnswerStudents HomeworkAnswerStudent[]
+}
+
+model HomeworkAnswerStudent {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  homework_id Int
+  title       String
+  file        String?
+  created_at  DateTime @default(now())
+  update_at   DateTime @updatedAt
+
+  students        Student        @relation(fields: [student_id], references: [id])
+  homework        Homework       @relation(fields: [homework_id], references: [id])
+  homeworkResults HomeworkResult[]
+}
+
+model HomeworkResult {
+  id                      Int     @id @default(autoincrement())
+  homework_answer_student_id Int
+  score                   Float?
+  comment                 String?
+  created_at              DateTime @default(now())
+  update_at               DateTime @updatedAt
+
+  homeworkAnswerStudent HomeworkAnswerStudent @relation(fields: [homework_answer_student_id], references: [id])
 }

@@ -1,0 +1,93 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.HomeworkAnswerStudentController = void 0;
+const common_1 = require("@nestjs/common");
+const swagger_1 = require("@nestjs/swagger");
+const homework_answer_student_service_1 = require("./homework-answer-student.service");
+const create_homework_answer_student_dto_1 = require("./dto/create.homework-answer-student.dto");
+const update_homework_answer_student_dto_1 = require("./dto/update.homework-answer-student.dto");
+let HomeworkAnswerStudentController = class HomeworkAnswerStudentController {
+    homeworkAnswerStudentService;
+    constructor(homeworkAnswerStudentService) {
+        this.homeworkAnswerStudentService = homeworkAnswerStudentService;
+    }
+    async create(createHomeworkAnswerStudentDto) {
+        return this.homeworkAnswerStudentService.create(createHomeworkAnswerStudentDto);
+    }
+    async findAll() {
+        return this.homeworkAnswerStudentService.findAll();
+    }
+    async findOne(id) {
+        return this.homeworkAnswerStudentService.findOne(+id);
+    }
+    async update(id, updateHomeworkAnswerStudentDto) {
+        return this.homeworkAnswerStudentService.update(+id, updateHomeworkAnswerStudentDto);
+    }
+    async remove(id) {
+        return this.homeworkAnswerStudentService.remove(+id);
+    }
+};
+exports.HomeworkAnswerStudentController = HomeworkAnswerStudentController;
+__decorate([
+    (0, common_1.Post)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Create a new homework answer from student' }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Homework answer created successfully' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [create_homework_answer_student_dto_1.CreateHomeworkAnswerStudentDto]),
+    __metadata("design:returntype", Promise)
+], HomeworkAnswerStudentController.prototype, "create", null);
+__decorate([
+    (0, common_1.Get)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Get all homework answers from students' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'List of all homework answers' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], HomeworkAnswerStudentController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get homework answer by ID' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Homework answer found' }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], HomeworkAnswerStudentController.prototype, "findOne", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    (0, swagger_1.ApiOperation)({ summary: 'Update a homework answer' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Homework answer updated successfully' }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, update_homework_answer_student_dto_1.UpdateHomeworkAnswerStudentDto]),
+    __metadata("design:returntype", Promise)
+], HomeworkAnswerStudentController.prototype, "update", null);
+__decorate([
+    (0, common_1.Delete)(':id'),
+    (0, swagger_1.ApiOperation)({ summary: 'Delete a homework answer' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Homework answer deleted successfully' }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], HomeworkAnswerStudentController.prototype, "remove", null);
+exports.HomeworkAnswerStudentController = HomeworkAnswerStudentController = __decorate([
+    (0, swagger_1.ApiTags)('homework-answer-student'),
+    (0, common_1.Controller)('homework-answer-student'),
+    __metadata("design:paramtypes", [homework_answer_student_service_1.HomeworkAnswerStudentService])
+], HomeworkAnswerStudentController);
+//# sourceMappingURL=homework-answer-student.controller.js.map
