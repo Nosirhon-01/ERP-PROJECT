@@ -23,6 +23,7 @@ const lessons_module_1 = require("./modules/lessons/lessons.module");
 const attendance_module_1 = require("./modules/attendance/attendance.module");
 const homework_module_1 = require("./modules/homework/homework.module");
 const homework_answer_student_module_1 = require("./modules/homework-answer-student/homework-answer-student.module");
+const movie_platform_module_1 = require("./modules/movie-platform/movie-platform.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -45,6 +46,7 @@ exports.AppModule = AppModule = __decorate([
             attendance_module_1.AttendanceModule,
             homework_module_1.HomeworkModule,
             homework_answer_student_module_1.HomeworkAnswerStudentModule,
+            movie_platform_module_1.MoviePlatformModule,
         ],
         controllers: [app_controller_1.AppController],
     })

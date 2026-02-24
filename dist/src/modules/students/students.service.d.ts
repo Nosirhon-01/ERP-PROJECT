@@ -1,16 +1,16 @@
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateStudentDto } from './dto/create.student.dto';
 import { UpdateStudentDto } from './dto/update.student.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 export declare class StudentsService {
     private prisma;
     constructor(prisma: PrismaService);
-    create(createStudentDto: CreateStudentDto): Promise<{
+    create(dto: CreateStudentDto): Promise<{
         id: number;
         phone: string;
         email: string;
         first_name: string;
         last_name: string;
-        password: string;
         address: string;
         photo: string | null;
         status: import(".prisma/client").$Enums.StudentStatus;
@@ -18,19 +18,25 @@ export declare class StudentsService {
         update_at: Date;
         birth_date: Date;
     }>;
-    findAll(): Promise<{
-        id: number;
-        phone: string;
-        email: string;
-        first_name: string;
-        last_name: string;
-        address: string;
-        photo: string | null;
-        status: import(".prisma/client").$Enums.StudentStatus;
-        created_at: Date;
-        update_at: Date;
-        birth_date: Date;
-    }[]>;
+    findAll(pagination?: PaginationDto): Promise<{
+        data: {
+            id: number;
+            phone: string;
+            email: string;
+            first_name: string;
+            last_name: string;
+            address: string;
+            photo: string | null;
+            status: import(".prisma/client").$Enums.StudentStatus;
+            created_at: Date;
+            update_at: Date;
+            birth_date: Date;
+        }[];
+        total: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
+    }>;
     findOne(id: number): Promise<{
         id: number;
         phone: string;
@@ -44,7 +50,7 @@ export declare class StudentsService {
         update_at: Date;
         birth_date: Date;
     }>;
-    update(id: number, updateStudentDto: UpdateStudentDto): Promise<{
+    update(id: number, dto: UpdateStudentDto): Promise<{
         id: number;
         phone: string;
         email: string;
@@ -77,12 +83,8 @@ export declare class StudentsService {
         email: string;
         first_name: string;
         last_name: string;
-        password: string;
-        address: string;
         photo: string | null;
         status: import(".prisma/client").$Enums.StudentStatus;
-        created_at: Date;
         update_at: Date;
-        birth_date: Date;
     }>;
 }

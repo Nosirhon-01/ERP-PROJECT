@@ -24,6 +24,7 @@ const role_guard_1 = require("../../guard/role.guard");
 const roles_decorator_1 = require("../../guard/roles.decorator");
 const multer_1 = require("multer");
 const path_1 = require("path");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let TeachersController = class TeachersController {
     teachersService;
     constructor(teachersService) {
@@ -32,8 +33,8 @@ let TeachersController = class TeachersController {
     create(createTeacherDto) {
         return this.teachersService.create(createTeacherDto);
     }
-    findAll() {
-        return this.teachersService.findAll();
+    findAll(pagination) {
+        return this.teachersService.findAll(pagination);
     }
     findOne(id) {
         return this.teachersService.findOne(id);
@@ -78,8 +79,9 @@ __decorate([
         description: 'List of all teachers',
     }),
     (0, swagger_1.ApiResponse)({ status: 401, description: 'Unauthorized' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", void 0)
 ], TeachersController.prototype, "findAll", null);
 __decorate([

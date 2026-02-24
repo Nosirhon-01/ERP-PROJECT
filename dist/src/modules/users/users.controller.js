@@ -20,6 +20,7 @@ const update_user_dto_1 = require("./dto/update.user.dto");
 const jwt_1 = require("../../guard/jwt");
 const role_guard_1 = require("../../guard/role.guard");
 const roles_decorator_1 = require("../../guard/roles.decorator");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let UsersController = class UsersController {
     usersService;
     constructor(usersService) {
@@ -28,8 +29,8 @@ let UsersController = class UsersController {
     create(dto) {
         return this.usersService.create(dto);
     }
-    findAll() {
-        return this.usersService.findAll();
+    findAll(pagination) {
+        return this.usersService.findAll(pagination);
     }
     findOne(id) {
         return this.usersService.findOne(id);
@@ -55,8 +56,9 @@ __decorate([
     (0, common_1.Get)(),
     (0, common_1.UseGuards)(role_guard_1.RolesGuard),
     (0, roles_decorator_1.Roles)('ADMIN', 'SUPERADMIN', 'TEACHER'),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findAll", null);
 __decorate([

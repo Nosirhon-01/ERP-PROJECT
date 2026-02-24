@@ -1,4 +1,5 @@
 import { PrismaService } from '../../../prisma/prisma.service';
+import { PaginationDto } from '../../dto/pagination.dto';
 export declare class SearchService {
     private prisma;
     constructor(prisma: PrismaService);
@@ -33,7 +34,7 @@ export declare class SearchService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         })[];
@@ -95,7 +96,7 @@ export declare class SearchService {
                 teacher_id: number;
                 room_id: number;
                 start_date: Date;
-                week_day: import("@prisma/client/runtime/library").JsonValue;
+                week_day: import("@prisma/client/runtime/library").JsonValue | null;
                 start_time: string;
                 max_student: number;
             };
@@ -166,7 +167,7 @@ export declare class SearchService {
                 teacher_id: number;
                 room_id: number;
                 start_date: Date;
-                week_day: import("@prisma/client/runtime/library").JsonValue;
+                week_day: import("@prisma/client/runtime/library").JsonValue | null;
                 start_time: string;
                 max_student: number;
             };
@@ -246,7 +247,7 @@ export declare class SearchService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         })[];
@@ -263,12 +264,15 @@ export declare class SearchService {
         created_at: Date;
         update_at: Date;
     }>;
-    getStudentsByRoomId(roomId: number): Promise<{
+    getStudentsByRoomId(roomId: number, pagination?: PaginationDto): Promise<{
         room: {
             id: number;
             name: string;
         };
         students: any[];
         total_students: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
     }>;
 }

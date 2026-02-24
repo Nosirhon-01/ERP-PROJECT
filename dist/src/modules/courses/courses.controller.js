@@ -18,6 +18,7 @@ const swagger_1 = require("@nestjs/swagger");
 const courses_service_1 = require("./courses.service");
 const create_course_dto_1 = require("./dto/create.course.dto");
 const update_course_dto_1 = require("./dto/update.course.dto");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let CoursesController = class CoursesController {
     coursesService;
     constructor(coursesService) {
@@ -26,8 +27,8 @@ let CoursesController = class CoursesController {
     async create(createCourseDto) {
         return await this.coursesService.create(createCourseDto);
     }
-    async findAll() {
-        return await this.coursesService.findAll();
+    async findAll(pagination) {
+        return await this.coursesService.findAll(pagination);
     }
     async findOne(id) {
         return await this.coursesService.findOne(id);
@@ -53,8 +54,9 @@ __decorate([
     (0, common_1.Get)(),
     (0, swagger_1.ApiOperation)({ summary: 'Get all courses' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'List of all courses' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], CoursesController.prototype, "findAll", null);
 __decorate([

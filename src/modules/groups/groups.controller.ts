@@ -18,6 +18,7 @@ import { AddUserToGroupDto } from './dto/add-user.dto';
 import { JwtAuthGuard } from 'src/guard/jwt';
 import { RolesGuard } from '../../guard/role.guard';
 import { Roles } from '../../guard/roles.decorator';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('groups')
 @Controller('groups')
@@ -47,8 +48,8 @@ export class GroupsController {
     description: 'List of all groups',
   })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
-  findAll() {
-    return this.groupsService.findAll();
+  findAll(@Query() pagination: PaginationDto) {
+    return this.groupsService.findAll(pagination);
   }
 
   @Get('search/by-name')
@@ -60,8 +61,11 @@ export class GroupsController {
   })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Groups not found' })
-  searchByName(@Query('name') name: string) {
-    return this.groupsService.searchByGroupName(name);
+  searchByName(
+    @Query('name') name: string,
+    @Query() pagination: PaginationDto,
+  ) {
+    return this.groupsService.searchByGroupName(name, pagination);
   }
 
   @Get(':id')

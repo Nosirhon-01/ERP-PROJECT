@@ -32,17 +32,31 @@ let CoursesService = class CoursesService {
             },
         });
     }
-    async findAll() {
-        return await this.prisma.course.findMany({
-            include: {
-                groups: {
-                    include: {
-                        teachers: true,
-                        rooms: true,
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.course.findMany({
+                skip,
+                take: limit,
+                include: {
+                    groups: {
+                        include: {
+                            teachers: true,
+                            rooms: true,
+                        },
                     },
                 },
-            },
-        });
+            }),
+            this.prisma.course.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         const course = await this.prisma.course.findUnique({

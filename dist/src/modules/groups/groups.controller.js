@@ -22,6 +22,7 @@ const add_user_dto_1 = require("./dto/add-user.dto");
 const jwt_1 = require("../../guard/jwt");
 const role_guard_1 = require("../../guard/role.guard");
 const roles_decorator_1 = require("../../guard/roles.decorator");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let GroupsController = class GroupsController {
     groupsService;
     constructor(groupsService) {
@@ -30,11 +31,11 @@ let GroupsController = class GroupsController {
     create(createGroupDto) {
         return this.groupsService.create(createGroupDto);
     }
-    findAll() {
-        return this.groupsService.findAll();
+    findAll(pagination) {
+        return this.groupsService.findAll(pagination);
     }
-    searchByName(name) {
-        return this.groupsService.searchByGroupName(name);
+    searchByName(name, pagination) {
+        return this.groupsService.searchByGroupName(name, pagination);
     }
     findOne(id) {
         return this.groupsService.findOne(id);
@@ -76,8 +77,9 @@ __decorate([
         description: 'List of all groups',
     }),
     (0, swagger_1.ApiResponse)({ status: 401, description: 'Unauthorized' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", void 0)
 ], GroupsController.prototype, "findAll", null);
 __decorate([
@@ -91,8 +93,9 @@ __decorate([
     (0, swagger_1.ApiResponse)({ status: 401, description: 'Unauthorized' }),
     (0, swagger_1.ApiResponse)({ status: 404, description: 'Groups not found' }),
     __param(0, (0, common_1.Query)('name')),
+    __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", void 0)
 ], GroupsController.prototype, "searchByName", null);
 __decorate([

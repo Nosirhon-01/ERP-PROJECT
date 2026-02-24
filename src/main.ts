@@ -11,7 +11,7 @@ async function bootstrap() {
 
  
   const config = new DocumentBuilder()
-    .setTitle('CRM Educational Center API')
+    .setTitle('ERP UZ')
     .setDescription(
       'Complete CRM system for managing students, teachers, courses, and rooms',
     )

@@ -7,11 +7,13 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { CoursesService } from './courses.service';
 import { CreateCourseDto } from './dto/create.course.dto';
 import { UpdateCourseDto } from './dto/update.course.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('Courses')
 @Controller('courses')
@@ -28,8 +30,8 @@ export class CoursesController {
   @Get()
   @ApiOperation({ summary: 'Get all courses' })
   @ApiResponse({ status: 200, description: 'List of all courses' })
-  async findAll() {
-    return await this.coursesService.findAll();
+  async findAll(@Query() pagination: PaginationDto) {
+    return await this.coursesService.findAll(pagination);
   }
 
   @Get(':id')

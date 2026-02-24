@@ -5,7 +5,7 @@ export declare class CreateGroupDto {
     teacher_id: number;
     room_id: number;
     start_date: string;
-    week_day: any;
+    week_day?: string[];
     start_time: string;
     max_student: number;
 }

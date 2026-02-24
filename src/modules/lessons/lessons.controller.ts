@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Put, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Put, Param, Delete, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { LessonsService } from './lessons.service';
 import { CreateLessonDto } from './dto/create.lesson.dto';
 import { UpdateLessonDto } from './dto/update.lesson.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('lessons')
 @Controller('lessons')
@@ -19,8 +20,8 @@ export class LessonsController {
   @Get()
   @ApiOperation({ summary: 'Get all lessons' })
   @ApiResponse({ status: 200, description: 'List of all lessons' })
-  async findAll() {
-    return this.lessonsService.findAll();
+  async findAll(@Query() pagination: PaginationDto) {
+    return this.lessonsService.findAll(pagination);
   }
 
   @Get(':id')

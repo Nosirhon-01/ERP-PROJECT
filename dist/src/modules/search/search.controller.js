@@ -16,13 +16,14 @@ exports.SearchController = void 0;
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const search_service_1 = require("./search.service");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let SearchController = class SearchController {
     searchService;
     constructor(searchService) {
         this.searchService = searchService;
     }
-    async getStudentsByRoomId(roomId) {
-        return await this.searchService.getStudentsByRoomId(roomId);
+    async getStudentsByRoomId(roomId, pagination) {
+        return await this.searchService.getStudentsByRoomId(roomId, pagination);
     }
 };
 exports.SearchController = SearchController;
@@ -31,8 +32,9 @@ __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Get all students in a room' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Room with list of all students' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number]),
+    __metadata("design:paramtypes", [Number, pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], SearchController.prototype, "getStudentsByRoomId", null);
 exports.SearchController = SearchController = __decorate([

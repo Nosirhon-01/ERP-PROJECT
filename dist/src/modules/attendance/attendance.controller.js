@@ -18,6 +18,7 @@ const swagger_1 = require("@nestjs/swagger");
 const attendance_service_1 = require("./attendance.service");
 const create_attendance_dto_1 = require("./dto/create.attendance.dto");
 const update_attendance_dto_1 = require("./dto/update.attendance.dto");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let AttendanceController = class AttendanceController {
     attendanceService;
     constructor(attendanceService) {
@@ -26,8 +27,8 @@ let AttendanceController = class AttendanceController {
     async create(createAttendanceDto) {
         return this.attendanceService.create(createAttendanceDto);
     }
-    async findAll() {
-        return this.attendanceService.findAll();
+    async findAll(pagination) {
+        return this.attendanceService.findAll(pagination);
     }
     async findOne(id) {
         return this.attendanceService.findOne(+id);
@@ -53,8 +54,9 @@ __decorate([
     (0, common_1.Get)(),
     (0, swagger_1.ApiOperation)({ summary: 'Get all attendance records' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'List of all attendance records' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], AttendanceController.prototype, "findAll", null);
 __decorate([

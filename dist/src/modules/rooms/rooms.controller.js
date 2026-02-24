@@ -18,6 +18,7 @@ const swagger_1 = require("@nestjs/swagger");
 const rooms_service_1 = require("./rooms.service");
 const create_room_dto_1 = require("./dto/create.room.dto");
 const update_room_dto_1 = require("./dto/update.room.dto");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let RoomsController = class RoomsController {
     roomsService;
     constructor(roomsService) {
@@ -26,14 +27,14 @@ let RoomsController = class RoomsController {
     async create(createRoomDto) {
         return await this.roomsService.create(createRoomDto);
     }
-    async findAll() {
-        return await this.roomsService.findAll();
+    async findAll(pagination) {
+        return await this.roomsService.findAll(pagination);
     }
     async findOne(id) {
         return await this.roomsService.findOne(id);
     }
-    async getStudentsByRoom(id) {
-        return await this.roomsService.getStudentsByRoom(id);
+    async getStudentsByRoom(id, pagination) {
+        return await this.roomsService.getStudentsByRoom(id, pagination);
     }
     async update(id, updateRoomDto) {
         return await this.roomsService.update(id, updateRoomDto);
@@ -56,8 +57,9 @@ __decorate([
     (0, common_1.Get)(),
     (0, swagger_1.ApiOperation)({ summary: 'Get all rooms' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'List of all rooms' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], RoomsController.prototype, "findAll", null);
 __decorate([
@@ -74,8 +76,9 @@ __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Get all students in a room' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'List of students in the room' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number]),
+    __metadata("design:paramtypes", [Number, pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], RoomsController.prototype, "getStudentsByRoom", null);
 __decorate([

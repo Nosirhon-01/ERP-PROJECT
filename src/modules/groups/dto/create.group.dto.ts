@@ -6,7 +6,7 @@ export class CreateGroupDto {
   @IsString()
   name: string;
 
-  @ApiProperty({ description: 'Group description', example: 'Beginner English Class' })
+  @ApiProperty({ description: 'Group description', example: 'Beginner English Class', required: false })
   @IsString()
   @IsOptional()
   description?: string;
@@ -29,10 +29,13 @@ export class CreateGroupDto {
 
   @ApiProperty({ 
     description: 'Week days as JSON array', 
-    example: '["MONDAY", "WEDNESDAY", "FRIDAY"]',
-    type: 'array'
+    example: ['MONDAY', 'WEDNESDAY', 'FRIDAY'],
+    type: 'array',
+    required: false 
   })
-  week_day: any;
+  @IsArray()
+  @IsOptional()
+  week_day?: string[] = []; 
 
   @ApiProperty({ description: 'Start time', example: '09:00' })
   @IsString()

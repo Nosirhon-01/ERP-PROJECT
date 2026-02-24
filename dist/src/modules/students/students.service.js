@@ -51,30 +51,33 @@ let StudentsService = class StudentsService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    async create(createStudentDto) {
+    async create(dto) {
         const existingStudent = await this.prisma.student.findFirst({
             where: {
-                OR: [{ email: createStudentDto.email }, { phone: createStudentDto.phone }],
+                OR: [{ email: dto.email }, { phone: dto.phone }],
             },
         });
         if (existingStudent) {
-            throw new common_1.BadRequestException('Email or phone already exists');
+            throw new common_1.BadRequestException('Email yoki telefon raqami allaqachon mavjud');
         }
-        const hashedPassword = await bcrypt.hash(createStudentDto.password, 10);
+        const hashedPassword = await bcrypt.hash(dto.password, 10);
+        const data = {
+            first_name: dto.first_name,
+            last_name: dto.last_name,
+            email: dto.email,
+            phone: dto.phone,
+            password: hashedPassword,
+            address: dto.address,
+        };
+        if (dto.birth_date) {
+            const parsed = new Date(dto.birth_date);
+            if (isNaN(parsed.getTime())) {
+                throw new common_1.BadRequestException("Noto'g'ri tug'ilgan sana formati (YYYY-MM-DD kutilmoqda)");
+            }
+            data.birth_date = parsed;
+        }
         return this.prisma.student.create({
-            data: {
-                first_name: createStudentDto.first_name,
-                last_name: createStudentDto.last_name,
-                email: createStudentDto.email,
-                phone: createStudentDto.phone,
-                password: hashedPassword,
-                birth_date: new Date(createStudentDto.birth_date),
-                address: createStudentDto.address,
-            },
-        });
-    }
-    async findAll() {
-        return this.prisma.student.findMany({
+            data,
             select: {
                 id: true,
                 first_name: true,
@@ -89,6 +92,38 @@ let StudentsService = class StudentsService {
                 update_at: true,
             },
         });
+    }
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.student.findMany({
+                skip,
+                take: limit,
+                orderBy: { id: 'desc' },
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true,
+                    email: true,
+                    phone: true,
+                    birth_date: true,
+                    address: true,
+                    photo: true,
+                    status: true,
+                    created_at: true,
+                    update_at: true,
+                },
+            }),
+            this.prisma.student.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: limit > 0 ? Math.ceil(total / limit) : 1,
+        };
     }
     async findOne(id) {
         const student = await this.prisma.student.findUnique({
@@ -108,32 +143,42 @@ let StudentsService = class StudentsService {
             },
         });
         if (!student) {
-            throw new common_1.BadRequestException('Student not found');
+            throw new common_1.BadRequestException('Talaba topilmadi');
         }
         return student;
     }
-    async update(id, updateStudentDto) {
+    async update(id, dto) {
         const student = await this.prisma.student.findUnique({ where: { id } });
         if (!student) {
-            throw new common_1.BadRequestException('Student not found');
+            throw new common_1.BadRequestException('Talaba topilmadi');
         }
         const updateData = {
             update_at: new Date(),
         };
-        if (updateStudentDto.first_name)
-            updateData.first_name = updateStudentDto.first_name;
-        if (updateStudentDto.last_name)
-            updateData.last_name = updateStudentDto.last_name;
-        if (updateStudentDto.email)
-            updateData.email = updateStudentDto.email;
-        if (updateStudentDto.phone)
-            updateData.phone = updateStudentDto.phone;
-        if (updateStudentDto.birth_date)
-            updateData.birth_date = new Date(updateStudentDto.birth_date);
-        if (updateStudentDto.address)
-            updateData.address = updateStudentDto.address;
-        if (updateStudentDto.status)
-            updateData.status = updateStudentDto.status;
+        if (dto.first_name !== undefined)
+            updateData.first_name = dto.first_name;
+        if (dto.last_name !== undefined)
+            updateData.last_name = dto.last_name;
+        if (dto.email !== undefined)
+            updateData.email = dto.email;
+        if (dto.phone !== undefined)
+            updateData.phone = dto.phone;
+        if (dto.address !== undefined)
+            updateData.address = dto.address;
+        if (dto.status !== undefined)
+            updateData.status = dto.status;
+        if (dto.birth_date !== undefined) {
+            if (dto.birth_date === null) {
+                updateData.birth_date = null;
+            }
+            else {
+                const parsed = new Date(dto.birth_date);
+                if (isNaN(parsed.getTime())) {
+                    throw new common_1.BadRequestException("Noto'g'ri tug'ilgan sana formati (YYYY-MM-DD kutilmoqda)");
+                }
+                updateData.birth_date = parsed;
+            }
+        }
         return this.prisma.student.update({
             where: { id },
             data: updateData,
@@ -155,18 +200,31 @@ let StudentsService = class StudentsService {
     async remove(id) {
         const student = await this.prisma.student.findUnique({ where: { id } });
         if (!student) {
-            throw new common_1.BadRequestException('Student not found');
+            throw new common_1.BadRequestException('Talaba topilmadi');
         }
         return this.prisma.student.delete({ where: { id } });
     }
     async updatePhoto(id, photoPath) {
         const student = await this.prisma.student.findUnique({ where: { id } });
         if (!student) {
-            throw new common_1.BadRequestException('Student not found');
+            throw new common_1.BadRequestException('Talaba topilmadi');
         }
         return this.prisma.student.update({
             where: { id },
-            data: { photo: photoPath, update_at: new Date() },
+            data: {
+                photo: photoPath,
+                update_at: new Date(),
+            },
+            select: {
+                id: true,
+                first_name: true,
+                last_name: true,
+                email: true,
+                phone: true,
+                photo: true,
+                status: true,
+                update_at: true,
+            },
         });
     }
 };

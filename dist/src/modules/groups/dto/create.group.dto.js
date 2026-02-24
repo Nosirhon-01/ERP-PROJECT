@@ -19,7 +19,7 @@ class CreateGroupDto {
     teacher_id;
     room_id;
     start_date;
-    week_day;
+    week_day = [];
     start_time;
     max_student;
 }
@@ -30,7 +30,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateGroupDto.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Group description', example: 'Beginner English Class' }),
+    (0, swagger_1.ApiProperty)({ description: 'Group description', example: 'Beginner English Class', required: false }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -58,10 +58,13 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Week days as JSON array',
-        example: '["MONDAY", "WEDNESDAY", "FRIDAY"]',
-        type: 'array'
+        example: ['MONDAY', 'WEDNESDAY', 'FRIDAY'],
+        type: 'array',
+        required: false
     }),
-    __metadata("design:type", Object)
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
 ], CreateGroupDto.prototype, "week_day", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Start time', example: '09:00' }),

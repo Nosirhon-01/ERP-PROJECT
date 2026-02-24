@@ -75,9 +75,23 @@ let UsersService = class UsersService {
             access_token,
         };
     }
-    async findAll() {
-        const users = await this.prisma.user.findMany();
-        return users.map(u => this.toSafeUser(u));
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [users, total] = await Promise.all([
+            this.prisma.user.findMany({
+                skip,
+                take: limit,
+            }),
+            this.prisma.user.count(),
+        ]);
+        return {
+            data: users.map((u) => this.toSafeUser(u)),
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         const user = await this.prisma.user.findUnique({ where: { id } });

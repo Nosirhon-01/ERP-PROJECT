@@ -92,46 +92,60 @@ let GroupsService = class GroupsService {
         });
         return this.findOne(groupId);
     }
-    async findAll() {
-        return this.prisma.group.findMany({
-            select: {
-                id: true,
-                name: true,
-                description: true,
-                course_id: true,
-                teacher_id: true,
-                room_id: true,
-                start_date: true,
-                week_day: true,
-                start_time: true,
-                max_student: true,
-                status: true,
-                created_at: true,
-                update_at: true,
-                courses: {
-                    select: {
-                        id: true,
-                        name: true,
-                        level: true,
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.group.findMany({
+                skip,
+                take: limit,
+                select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                    course_id: true,
+                    teacher_id: true,
+                    room_id: true,
+                    start_date: true,
+                    week_day: true,
+                    start_time: true,
+                    max_student: true,
+                    status: true,
+                    created_at: true,
+                    update_at: true,
+                    courses: {
+                        select: {
+                            id: true,
+                            name: true,
+                            level: true,
+                        },
+                    },
+                    teachers: {
+                        select: {
+                            id: true,
+                            first_name: true,
+                            last_name: true,
+                            email: true,
+                            phone: true,
+                        },
+                    },
+                    rooms: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
                     },
                 },
-                teachers: {
-                    select: {
-                        id: true,
-                        first_name: true,
-                        last_name: true,
-                        email: true,
-                        phone: true,
-                    },
-                },
-                rooms: {
-                    select: {
-                        id: true,
-                        name: true,
-                    },
-                },
-            },
-        });
+            }),
+            this.prisma.group.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         const group = await this.prisma.group.findUnique({
@@ -288,62 +302,76 @@ let GroupsService = class GroupsService {
             },
         });
     }
-    async searchByGroupName(name) {
-        const groups = await this.prisma.group.findMany({
-            where: {
-                name: {
-                    contains: name,
-                    mode: 'insensitive',
-                },
+    async searchByGroupName(name, pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const where = {
+            name: {
+                contains: name,
+                mode: 'insensitive',
             },
-            include: {
-                courses: {
-                    select: {
-                        id: true,
-                        name: true,
-                        level: true,
+        };
+        const [groups, total] = await Promise.all([
+            this.prisma.group.findMany({
+                where,
+                skip,
+                take: limit,
+                include: {
+                    courses: {
+                        select: {
+                            id: true,
+                            name: true,
+                            level: true,
+                        },
                     },
-                },
-                teachers: {
-                    select: {
-                        id: true,
-                        first_name: true,
-                        last_name: true,
-                        email: true,
-                        phone: true,
+                    teachers: {
+                        select: {
+                            id: true,
+                            first_name: true,
+                            last_name: true,
+                            email: true,
+                            phone: true,
+                        },
                     },
-                },
-                rooms: {
-                    select: {
-                        id: true,
-                        name: true,
+                    rooms: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
                     },
-                },
-                studentGroups: {
-                    include: {
-                        students: {
-                            select: {
-                                id: true,
-                                first_name: true,
-                                last_name: true,
-                                email: true,
-                                phone: true,
-                                birth_date: true,
-                                address: true,
-                                photo: true,
-                                status: true,
-                                created_at: true,
-                                update_at: true,
+                    studentGroups: {
+                        include: {
+                            students: {
+                                select: {
+                                    id: true,
+                                    first_name: true,
+                                    last_name: true,
+                                    email: true,
+                                    phone: true,
+                                    birth_date: true,
+                                    address: true,
+                                    photo: true,
+                                    status: true,
+                                    created_at: true,
+                                    update_at: true,
+                                },
                             },
                         },
                     },
                 },
-            },
-        });
+            }),
+            this.prisma.group.count({ where }),
+        ]);
         if (groups.length === 0) {
             throw new common_1.BadRequestException('No groups found matching the search criteria');
         }
-        return groups;
+        return {
+            data: groups,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
 };
 exports.GroupsService = GroupsService;

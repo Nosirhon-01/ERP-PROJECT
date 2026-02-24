@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Put, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Put, Param, Delete, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { HomeworkAnswerStudentService } from './homework-answer-student.service';
 import { CreateHomeworkAnswerStudentDto } from './dto/create.homework-answer-student.dto';
 import { UpdateHomeworkAnswerStudentDto } from './dto/update.homework-answer-student.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('homework-answer-student')
 @Controller('homework-answer-student')
@@ -19,8 +20,8 @@ export class HomeworkAnswerStudentController {
   @Get()
   @ApiOperation({ summary: 'Get all homework answers from students' })
   @ApiResponse({ status: 200, description: 'List of all homework answers' })
-  async findAll() {
-    return this.homeworkAnswerStudentService.findAll();
+  async findAll(@Query() pagination: PaginationDto) {
+    return this.homeworkAnswerStudentService.findAll(pagination);
   }
 
   @Get(':id')

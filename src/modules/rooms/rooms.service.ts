@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateRoomDto } from './dto/create.room.dto';
 import { UpdateRoomDto } from './dto/update.room.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @Injectable()
 export class RoomsService {
@@ -18,16 +19,32 @@ export class RoomsService {
     });
   }
 
-  async findAll() {
-    return await this.prisma.room.findMany({
-      include: {
-        groups: {
-          include: {
-            studentGroups: true,
+  async findAll(pagination: PaginationDto = { skip: 0, limit: 10 }) {
+    const skip = pagination.skip ?? 0;
+    const limit = pagination.limit ?? 10;
+
+    const [data, total] = await Promise.all([
+      this.prisma.room.findMany({
+        skip,
+        take: limit,
+        include: {
+          groups: {
+            include: {
+              studentGroups: true,
+            },
           },
         },
-      },
-    });
+      }),
+      this.prisma.room.count(),
+    ]);
+
+    return {
+      data,
+      total,
+      skip,
+      limit,
+      pageCount: Math.ceil(total / limit),
+    };
   }
 
   async findOne(id: number) {
@@ -98,7 +115,12 @@ export class RoomsService {
     });
   }
 
-  async getStudentsByRoom(roomId: number) {
+  async getStudentsByRoom(
+    roomId: number,
+    pagination: PaginationDto = { skip: 0, limit: 10 },
+  ) {
+    const skip = pagination.skip ?? 0;
+    const limit = pagination.limit ?? 10;
     const room = await this.prisma.room.findUnique({
       where: { id: roomId },
       include: {
@@ -126,6 +148,13 @@ export class RoomsService {
       });
     });
 
-    return Array.from(studentMap.values());
+    const students = Array.from(studentMap.values());
+    return {
+      data: students.slice(skip, skip + limit),
+      total: students.length,
+      skip,
+      limit,
+      pageCount: Math.ceil(students.length / limit),
+    };
   }
 }

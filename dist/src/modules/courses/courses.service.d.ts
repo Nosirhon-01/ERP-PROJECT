@@ -1,6 +1,7 @@
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateCourseDto } from './dto/create.course.dto';
 import { UpdateCourseDto } from './dto/update.course.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 export declare class CoursesService {
     private prisma;
     constructor(prisma: PrismaService);
@@ -16,7 +17,7 @@ export declare class CoursesService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         }[];
@@ -32,54 +33,60 @@ export declare class CoursesService {
         duration_hours: number;
         level: import(".prisma/client").$Enums.CourseLevel;
     }>;
-    findAll(): Promise<({
-        groups: ({
-            teachers: {
+    findAll(pagination?: PaginationDto): Promise<{
+        data: ({
+            groups: ({
+                teachers: {
+                    id: number;
+                    phone: string;
+                    email: string;
+                    first_name: string;
+                    last_name: string;
+                    password: string;
+                    address: string;
+                    photo: string | null;
+                    status: import(".prisma/client").$Enums.Status;
+                    created_at: Date;
+                    update_at: Date;
+                };
+                rooms: {
+                    id: number;
+                    created_at: Date;
+                    update_at: Date;
+                    name: string;
+                };
+            } & {
                 id: number;
-                phone: string;
-                email: string;
-                first_name: string;
-                last_name: string;
-                password: string;
-                address: string;
-                photo: string | null;
-                status: import(".prisma/client").$Enums.Status;
-                created_at: Date;
-                update_at: Date;
-            };
-            rooms: {
-                id: number;
+                status: import(".prisma/client").$Enums.GroupStatus;
                 created_at: Date;
                 update_at: Date;
                 name: string;
-            };
+                description: string | null;
+                course_id: number;
+                teacher_id: number;
+                room_id: number;
+                start_date: Date;
+                week_day: import("@prisma/client/runtime/library").JsonValue | null;
+                start_time: string;
+                max_student: number;
+            })[];
         } & {
             id: number;
-            status: import(".prisma/client").$Enums.GroupStatus;
+            status: import(".prisma/client").$Enums.Status;
             created_at: Date;
             update_at: Date;
             name: string;
             description: string | null;
-            course_id: number;
-            teacher_id: number;
-            room_id: number;
-            start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
-            start_time: string;
-            max_student: number;
+            price: import("@prisma/client/runtime/library").Decimal;
+            duration_month: number;
+            duration_hours: number;
+            level: import(".prisma/client").$Enums.CourseLevel;
         })[];
-    } & {
-        id: number;
-        status: import(".prisma/client").$Enums.Status;
-        created_at: Date;
-        update_at: Date;
-        name: string;
-        description: string | null;
-        price: import("@prisma/client/runtime/library").Decimal;
-        duration_month: number;
-        duration_hours: number;
-        level: import(".prisma/client").$Enums.CourseLevel;
-    })[]>;
+        total: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
+    }>;
     findOne(id: number): Promise<{
         groups: ({
             teachers: {
@@ -120,7 +127,7 @@ export declare class CoursesService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         })[];
@@ -148,7 +155,7 @@ export declare class CoursesService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         }[];

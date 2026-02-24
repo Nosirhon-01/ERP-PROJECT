@@ -27,16 +27,30 @@ let RoomsService = class RoomsService {
             },
         });
     }
-    async findAll() {
-        return await this.prisma.room.findMany({
-            include: {
-                groups: {
-                    include: {
-                        studentGroups: true,
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.room.findMany({
+                skip,
+                take: limit,
+                include: {
+                    groups: {
+                        include: {
+                            studentGroups: true,
+                        },
                     },
                 },
-            },
-        });
+            }),
+            this.prisma.room.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         const room = await this.prisma.room.findUnique({
@@ -94,7 +108,9 @@ let RoomsService = class RoomsService {
             },
         });
     }
-    async getStudentsByRoom(roomId) {
+    async getStudentsByRoom(roomId, pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
         const room = await this.prisma.room.findUnique({
             where: { id: roomId },
             include: {
@@ -118,7 +134,14 @@ let RoomsService = class RoomsService {
                 studentMap.set(studentGroup.students.id, studentGroup.students);
             });
         });
-        return Array.from(studentMap.values());
+        const students = Array.from(studentMap.values());
+        return {
+            data: students.slice(skip, skip + limit),
+            total: students.length,
+            skip,
+            limit,
+            pageCount: Math.ceil(students.length / limit),
+        };
     }
 };
 exports.RoomsService = RoomsService;

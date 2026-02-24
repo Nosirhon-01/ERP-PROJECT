@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe,  Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create.user.dto';
 import { UpdateUserDto } from './dto/update.user.dto';
 import { JwtAuthGuard } from 'src/guard/jwt';
 import { RolesGuard } from 'src/guard/role.guard';
 import { Roles } from 'src/guard/roles.decorator';
+import { PaginationDto } from 'src/dto/pagination.dto';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard)
@@ -21,8 +22,8 @@ export class UsersController {
   @Get()
   @UseGuards(RolesGuard)
   @Roles('ADMIN', 'SUPERADMIN', 'TEACHER')   
-  findAll() {
-    return this.usersService.findAll();
+  findAll(@Query() pagination: PaginationDto) {
+    return this.usersService.findAll(pagination);
   }
 
   @Get(':id')

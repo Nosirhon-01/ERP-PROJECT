@@ -14,6 +14,7 @@ import { LessonsModule } from './modules/lessons/lessons.module';
 import { AttendanceModule } from './modules/attendance/attendance.module';
 import { HomeworkModule } from './modules/homework/homework.module';
 import { HomeworkAnswerStudentModule } from './modules/homework-answer-student/homework-answer-student.module';
+import { MoviePlatformModule } from './modules/movie-platform/movie-platform.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { HomeworkAnswerStudentModule } from './modules/homework-answer-student/h
     AttendanceModule,
     HomeworkModule,
     HomeworkAnswerStudentModule,
+    MoviePlatformModule,
   ],
   controllers: [AppController],
 })

@@ -2,6 +2,7 @@ import { PrismaService } from '../../../prisma/prisma.service';
 import { AuthService } from '../auth/auth.service';
 import { CreateUserDto } from './dto/create.user.dto';
 import { UpdateUserDto } from './dto/update.user.dto';
+import { PaginationDto } from 'src/dto/pagination.dto';
 type SafeUser = {
     id: number;
     first_name: string;
@@ -23,7 +24,13 @@ export declare class UsersService {
         user: SafeUser;
         access_token: string;
     }>;
-    findAll(): Promise<SafeUser[]>;
+    findAll(pagination?: PaginationDto): Promise<{
+        data: SafeUser[];
+        total: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
+    }>;
     findOne(id: number): Promise<SafeUser>;
     update(id: number, dto: UpdateUserDto): Promise<SafeUser>;
     remove(id: number): Promise<void>;

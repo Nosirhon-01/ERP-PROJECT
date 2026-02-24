@@ -1,6 +1,7 @@
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateRoomDto } from './dto/create.room.dto';
 import { UpdateRoomDto } from './dto/update.room.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 export declare class RoomsService {
     private prisma;
     constructor(prisma: PrismaService);
@@ -16,7 +17,7 @@ export declare class RoomsService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         }[];
@@ -26,37 +27,43 @@ export declare class RoomsService {
         update_at: Date;
         name: string;
     }>;
-    findAll(): Promise<({
-        groups: ({
-            studentGroups: {
+    findAll(pagination?: PaginationDto): Promise<{
+        data: ({
+            groups: ({
+                studentGroups: {
+                    id: number;
+                    status: import(".prisma/client").$Enums.Status;
+                    created_at: Date;
+                    update_at: Date;
+                    student_id: number;
+                    group_id: number;
+                }[];
+            } & {
                 id: number;
-                status: import(".prisma/client").$Enums.Status;
+                status: import(".prisma/client").$Enums.GroupStatus;
                 created_at: Date;
                 update_at: Date;
-                student_id: number;
-                group_id: number;
-            }[];
+                name: string;
+                description: string | null;
+                course_id: number;
+                teacher_id: number;
+                room_id: number;
+                start_date: Date;
+                week_day: import("@prisma/client/runtime/library").JsonValue | null;
+                start_time: string;
+                max_student: number;
+            })[];
         } & {
             id: number;
-            status: import(".prisma/client").$Enums.GroupStatus;
             created_at: Date;
             update_at: Date;
             name: string;
-            description: string | null;
-            course_id: number;
-            teacher_id: number;
-            room_id: number;
-            start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
-            start_time: string;
-            max_student: number;
         })[];
-    } & {
-        id: number;
-        created_at: Date;
-        update_at: Date;
-        name: string;
-    })[]>;
+        total: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
+    }>;
     findOne(id: number): Promise<{
         groups: ({
             teachers: {
@@ -118,7 +125,7 @@ export declare class RoomsService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         })[];
@@ -140,7 +147,7 @@ export declare class RoomsService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         }[];
@@ -162,7 +169,7 @@ export declare class RoomsService {
             teacher_id: number;
             room_id: number;
             start_date: Date;
-            week_day: import("@prisma/client/runtime/library").JsonValue;
+            week_day: import("@prisma/client/runtime/library").JsonValue | null;
             start_time: string;
             max_student: number;
         }[];
@@ -172,5 +179,11 @@ export declare class RoomsService {
         update_at: Date;
         name: string;
     }) | null>;
-    getStudentsByRoom(roomId: number): Promise<any[]>;
+    getStudentsByRoom(roomId: number, pagination?: PaginationDto): Promise<{
+        data: any[];
+        total: number;
+        skip: number;
+        limit: number;
+        pageCount: number;
+    }>;
 }

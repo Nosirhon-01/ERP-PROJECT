@@ -18,6 +18,7 @@ const swagger_1 = require("@nestjs/swagger");
 const homework_answer_student_service_1 = require("./homework-answer-student.service");
 const create_homework_answer_student_dto_1 = require("./dto/create.homework-answer-student.dto");
 const update_homework_answer_student_dto_1 = require("./dto/update.homework-answer-student.dto");
+const pagination_dto_1 = require("../../dto/pagination.dto");
 let HomeworkAnswerStudentController = class HomeworkAnswerStudentController {
     homeworkAnswerStudentService;
     constructor(homeworkAnswerStudentService) {
@@ -26,8 +27,8 @@ let HomeworkAnswerStudentController = class HomeworkAnswerStudentController {
     async create(createHomeworkAnswerStudentDto) {
         return this.homeworkAnswerStudentService.create(createHomeworkAnswerStudentDto);
     }
-    async findAll() {
-        return this.homeworkAnswerStudentService.findAll();
+    async findAll(pagination) {
+        return this.homeworkAnswerStudentService.findAll(pagination);
     }
     async findOne(id) {
         return this.homeworkAnswerStudentService.findOne(+id);
@@ -53,8 +54,9 @@ __decorate([
     (0, common_1.Get)(),
     (0, swagger_1.ApiOperation)({ summary: 'Get all homework answers from students' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'List of all homework answers' }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [pagination_dto_1.PaginationDto]),
     __metadata("design:returntype", Promise)
 ], HomeworkAnswerStudentController.prototype, "findAll", null);
 __decorate([

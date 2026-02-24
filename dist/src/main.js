@@ -8,7 +8,7 @@ async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     app.useGlobalPipes(new common_1.ValidationPipe({ whitelist: true, transform: true }));
     const config = new swagger_1.DocumentBuilder()
-        .setTitle('CRM Educational Center API')
+        .setTitle('ERP UZ')
         .setDescription('Complete CRM system for managing students, teachers, courses, and rooms')
         .setVersion('1.0.0')
         .addBearerAuth({

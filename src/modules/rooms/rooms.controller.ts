@@ -7,11 +7,13 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { RoomsService } from './rooms.service';
 import { CreateRoomDto } from './dto/create.room.dto';
 import { UpdateRoomDto } from './dto/update.room.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('Rooms')
 @Controller('rooms')
@@ -28,8 +30,8 @@ export class RoomsController {
   @Get()
   @ApiOperation({ summary: 'Get all rooms' })
   @ApiResponse({ status: 200, description: 'List of all rooms' })
-  async findAll() {
-    return await this.roomsService.findAll();
+  async findAll(@Query() pagination: PaginationDto) {
+    return await this.roomsService.findAll(pagination);
   }
 
   @Get(':id')
@@ -42,8 +44,11 @@ export class RoomsController {
   @Get(':id/students')
   @ApiOperation({ summary: 'Get all students in a room' })
   @ApiResponse({ status: 200, description: 'List of students in the room' })
-  async getStudentsByRoom(@Param('id', ParseIntPipe) id: number) {
-    return await this.roomsService.getStudentsByRoom(id);
+  async getStudentsByRoom(
+    @Param('id', ParseIntPipe) id: number,
+    @Query() pagination: PaginationDto,
+  ) {
+    return await this.roomsService.getStudentsByRoom(id, pagination);
   }
 
   @Patch(':id')

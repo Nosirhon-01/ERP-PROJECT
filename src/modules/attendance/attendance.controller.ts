@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Put, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Put, Param, Delete, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AttendanceService } from './attendance.service';
 import { CreateAttendanceDto } from './dto/create.attendance.dto';
 import { UpdateAttendanceDto } from './dto/update.attendance.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('attendance')
 @Controller('attendance')
@@ -19,8 +20,8 @@ export class AttendanceController {
   @Get()
   @ApiOperation({ summary: 'Get all attendance records' })
   @ApiResponse({ status: 200, description: 'List of all attendance records' })
-  async findAll() {
-    return this.attendanceService.findAll();
+  async findAll(@Query() pagination: PaginationDto) {
+    return this.attendanceService.findAll(pagination);
   }
 
   @Get(':id')

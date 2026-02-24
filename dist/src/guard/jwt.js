@@ -17,8 +17,21 @@ const config_1 = require("@nestjs/config");
 const passport_2 = require("@nestjs/passport");
 let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(passport_jwt_1.Strategy) {
     constructor(configService) {
+        const cookieExtractor = (req) => {
+            const cookie = req?.headers?.cookie;
+            if (!cookie)
+                return null;
+            const tokenPair = cookie
+                .split(';')
+                .map((part) => part.trim())
+                .find((part) => part.startsWith('auth_token='));
+            return tokenPair ? tokenPair.split('=')[1] : null;
+        };
         super({
-            jwtFromRequest: passport_jwt_1.ExtractJwt.fromAuthHeaderAsBearerToken(),
+            jwtFromRequest: passport_jwt_1.ExtractJwt.fromExtractors([
+                passport_jwt_1.ExtractJwt.fromAuthHeaderAsBearerToken(),
+                cookieExtractor,
+            ]),
             ignoreExpiration: false,
             secretOrKey: configService.get('JWT_SECRET') || 'shaftoli',
         });

@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @Injectable()
 export class SearchService {
@@ -113,7 +114,12 @@ export class SearchService {
   }
 
 
-  async getStudentsByRoomId(roomId: number) {
+  async getStudentsByRoomId(
+    roomId: number,
+    pagination: PaginationDto = { skip: 0, limit: 10 },
+  ) {
+    const skip = pagination.skip ?? 0;
+    const limit = pagination.limit ?? 10;
     const room = await this.prisma.room.findUnique({
       where: { id: roomId },
       include: {
@@ -140,13 +146,18 @@ export class SearchService {
       });
     });
 
+    const students = Array.from(studentMap.values());
+
     return {
       room: {
         id: room.id,
         name: room.name,
       },
-      students: Array.from(studentMap.values()),
+      students: students.slice(skip, skip + limit),
       total_students: studentMap.size,
+      skip,
+      limit,
+      pageCount: Math.ceil(studentMap.size / limit),
     };
   }
 }

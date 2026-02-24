@@ -111,7 +111,9 @@ let SearchService = class SearchService {
         }
         return teacher;
     }
-    async getStudentsByRoomId(roomId) {
+    async getStudentsByRoomId(roomId, pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
         const room = await this.prisma.room.findUnique({
             where: { id: roomId },
             include: {
@@ -135,13 +137,17 @@ let SearchService = class SearchService {
                 studentMap.set(studentGroup.students.id, studentGroup.students);
             });
         });
+        const students = Array.from(studentMap.values());
         return {
             room: {
                 id: room.id,
                 name: room.name,
             },
-            students: Array.from(studentMap.values()),
+            students: students.slice(skip, skip + limit),
             total_students: studentMap.size,
+            skip,
+            limit,
+            pageCount: Math.ceil(studentMap.size / limit),
         };
     }
 };

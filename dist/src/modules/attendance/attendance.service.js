@@ -28,15 +28,29 @@ let AttendanceService = class AttendanceService {
             },
         });
     }
-    async findAll() {
-        return this.prisma.attendance.findMany({
-            include: {
-                lesson: true,
-                teachers: true,
-                users: true,
-                students: true,
-            },
-        });
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.attendance.findMany({
+                skip,
+                take: limit,
+                include: {
+                    lesson: true,
+                    teachers: true,
+                    users: true,
+                    students: true,
+                },
+            }),
+            this.prisma.attendance.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         return this.prisma.attendance.findUnique({

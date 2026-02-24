@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { CreateAttendanceDto } from './dto/create.attendance.dto';
 import { UpdateAttendanceDto } from './dto/update.attendance.dto';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @Injectable()
 export class AttendanceService {
@@ -19,15 +20,31 @@ export class AttendanceService {
     });
   }
 
-  async findAll() {
-    return this.prisma.attendance.findMany({
-      include: {
-        lesson: true,
-        teachers: true,
-        users: true,
-        students: true,
-      },
-    });
+  async findAll(pagination: PaginationDto = { skip: 0, limit: 10 }) {
+    const skip = pagination.skip ?? 0;
+    const limit = pagination.limit ?? 10;
+
+    const [data, total] = await Promise.all([
+      this.prisma.attendance.findMany({
+        skip,
+        take: limit,
+        include: {
+          lesson: true,
+          teachers: true,
+          users: true,
+          students: true,
+        },
+      }),
+      this.prisma.attendance.count(),
+    ]);
+
+    return {
+      data,
+      total,
+      skip,
+      limit,
+      pageCount: Math.ceil(total / limit),
+    };
   }
 
   async findOne(id: number) {

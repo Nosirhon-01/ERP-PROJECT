@@ -68,21 +68,35 @@ let TeachersService = class TeachersService {
             },
         });
     }
-    async findAll() {
-        return this.prisma.teacher.findMany({
-            select: {
-                id: true,
-                first_name: true,
-                last_name: true,
-                email: true,
-                phone: true,
-                address: true,
-                photo: true,
-                status: true,
-                created_at: true,
-                update_at: true,
-            },
-        });
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.teacher.findMany({
+                skip,
+                take: limit,
+                select: {
+                    id: true,
+                    first_name: true,
+                    last_name: true,
+                    email: true,
+                    phone: true,
+                    address: true,
+                    photo: true,
+                    status: true,
+                    created_at: true,
+                    update_at: true,
+                },
+            }),
+            this.prisma.teacher.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         const teacher = await this.prisma.teacher.findUnique({

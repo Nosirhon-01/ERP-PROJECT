@@ -11,6 +11,7 @@ import {
   UploadedFile,
   ParseIntPipe,
   BadRequestException,
+  Query,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiResponse, ApiBearerAuth, ApiConsumes } from '@nestjs/swagger';
@@ -22,6 +23,7 @@ import { RolesGuard } from '../../guard/role.guard';
 import { Roles } from '../../guard/roles.decorator';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import { PaginationDto } from '../../dto/pagination.dto';
 
 @ApiTags('teachers')
 @Controller('teachers')
@@ -51,8 +53,8 @@ export class TeachersController {
     description: 'List of all teachers',
   })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
-  findAll() {
-    return this.teachersService.findAll();
+  findAll(@Query() pagination: PaginationDto) {
+    return this.teachersService.findAll(pagination);
   }
 
   @Get(':id')

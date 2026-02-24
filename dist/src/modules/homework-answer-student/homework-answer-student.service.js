@@ -27,14 +27,28 @@ let HomeworkAnswerStudentService = class HomeworkAnswerStudentService {
             },
         });
     }
-    async findAll() {
-        return this.prisma.homeworkAnswerStudent.findMany({
-            include: {
-                students: true,
-                homework: true,
-                homeworkResults: true,
-            },
-        });
+    async findAll(pagination = { skip: 0, limit: 10 }) {
+        const skip = pagination.skip ?? 0;
+        const limit = pagination.limit ?? 10;
+        const [data, total] = await Promise.all([
+            this.prisma.homeworkAnswerStudent.findMany({
+                skip,
+                take: limit,
+                include: {
+                    students: true,
+                    homework: true,
+                    homeworkResults: true,
+                },
+            }),
+            this.prisma.homeworkAnswerStudent.count(),
+        ]);
+        return {
+            data,
+            total,
+            skip,
+            limit,
+            pageCount: Math.ceil(total / limit),
+        };
     }
     async findOne(id) {
         return this.prisma.homeworkAnswerStudent.findUnique({
